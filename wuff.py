@@ -1,6 +1,9 @@
+from json.decoder import JSONDecodeError
 import click
+import requests
+from requests.models import HTTPError
 from create.create import create
-
+from rich.console import Console
 from find.find import find
 from stats.stats import stats
 
@@ -12,7 +15,17 @@ def wuff_cli():
     """
 
 if __name__ == "__main__":
-    wuff_cli.add_command(find)
-    wuff_cli.add_command(stats)
-    wuff_cli.add_command(create)
-    wuff_cli()
+    console = Console()
+    try: 
+        wuff_cli.add_command(find)
+        wuff_cli.add_command(stats)
+        wuff_cli.add_command(create)
+        wuff_cli()
+    except HTTPError as e:
+        console.print(f"[bold red]A HTTP Error has occured while trying to access the data on the server (Status code {e.response.status_code})")
+    except (KeyError, JSONDecodeError) as key_e:
+        console.print("[bold red]A problem has occured while parsing the data from the server... ")
+    except requests.Timeout as timeout_e:
+        console.print("[bold red]The request to the server timed out, try again later...")
+    except requests.ConnectionError as connection_e:
+        console.print("[bold red]There is a connection error to the server. Please check your internet connection.")

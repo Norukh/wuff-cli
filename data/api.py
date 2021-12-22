@@ -1,14 +1,16 @@
 import requests
 import csv
 from datetime import date
-import collections
-from rich import print
+from rich.console import Console
 
 WUFF_API_URL = "https://ckan.opendata.swiss/api/3/action/package_show?id=hundenamen-aus-dem-hundebestand-der-stadt-zurich2"
+
+console = Console()
 
 def get_csv_dict():
     resource_dict = dict()
     wuff_api_response = requests.get(WUFF_API_URL)
+    wuff_api_response.raise_for_status()
     
     for resource in wuff_api_response.json()["result"]["resources"]:
         res_year = int(resource['name']['de'][:4])
@@ -30,6 +32,7 @@ def get_dogs_list(year=date.today().year):
         year = latest_year
     
     csv_response = requests.get(csv_url)
+    csv_response.raise_for_status()
 
     # ensure that the encoding is UTF-8
     csv_response.encoding = csv_response.apparent_encoding

@@ -1,5 +1,4 @@
 import click
-from requests.api import head
 
 from data.api import get_dogs_list
 from data.constants import KEY_BIRTHYEAR, KEY_DOG_NAME, KEY_SEX, STATUS_SPINNER
