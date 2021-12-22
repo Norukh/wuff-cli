@@ -7,16 +7,24 @@ from rich.console import Console
 from rich.table import Table
 from rich import box
 
+
 @click.command()
-@click.argument('name')
+@click.argument("name")
 def find(name):
-    """ Find a dog by a given name """
+    """Find a dog by a given name"""
     console = Console()
 
-    with console.status(f":dog2: [bold green]Finding dogs named '{name}'...", spinner=STATUS_SPINNER) as status:
+    with console.status(
+        f":dog2: [bold green]Finding dogs named '{name}'...", spinner=STATUS_SPINNER
+    ):
         dogs_list, _ = get_dogs_list()
-        
-        table = Table(title_style="bold dark_goldenrod", show_header=True, header_style="bold magenta", box=box.ROUNDED)
+
+        table = Table(
+            title_style="bold dark_goldenrod",
+            show_header=True,
+            header_style="bold magenta",
+            box=box.ROUNDED,
+        )
         table.add_column("Name", no_wrap=True)
         table.add_column("Birth Year", justify="right")
         table.add_column("Sex", justify="right")
@@ -26,9 +34,10 @@ def find(name):
             if dog[KEY_DOG_NAME] == name:
                 dog_counter += 1
                 table.add_row(
-                    dog[KEY_DOG_NAME], 
-                    dog[KEY_BIRTHYEAR], 
-                    f"{dog[KEY_SEX]} {':female_sign:' if dog[KEY_SEX] == 'w' else ':male_sign:'}"
+                    dog[KEY_DOG_NAME],
+                    dog[KEY_BIRTHYEAR],
+                    f"{dog[KEY_SEX]}"
+                    + f"{':female_sign:' if dog[KEY_SEX] == 'w' else ':male_sign:'}",
                 )
 
         table.title = f":dog2: {dog_counter} {'Dogs' if dog_counter > 1 else 'Dog'} named '{name}'"

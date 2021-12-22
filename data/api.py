@@ -7,14 +7,15 @@ WUFF_API_URL = "https://ckan.opendata.swiss/api/3/action/package_show?id=hundena
 
 console = Console()
 
+
 def get_csv_dict():
     resource_dict = dict()
     wuff_api_response = requests.get(WUFF_API_URL)
     wuff_api_response.raise_for_status()
-    
+
     for resource in wuff_api_response.json()["result"]["resources"]:
-        res_year = int(resource['name']['de'][:4])
-        resource_dict[res_year] = resource['url']
+        res_year = int(resource["name"]["de"][:4])
+        resource_dict[res_year] = resource["url"]
 
     return resource_dict
 
@@ -30,16 +31,16 @@ def get_dogs_list(year=date.today().year):
     if csv_url is None:
         csv_url = csv_dict.get(latest_year)
         year = latest_year
-    
+
     csv_response = requests.get(csv_url)
     csv_response.raise_for_status()
 
     # ensure that the encoding is UTF-8
     csv_response.encoding = csv_response.apparent_encoding
     all_lines = csv_response.text.splitlines()
-    
+
     reader = csv.DictReader(all_lines)
     for line in reader:
         dogs_list.append(line)
-    
+
     return dogs_list, year

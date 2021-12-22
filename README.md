@@ -1,7 +1,21 @@
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+# Wuff-cli
+AutPy project by Nico Fehr
 
-The two additional topics are 
+```
+Usage: wuff.py [OPTIONS] COMMAND [ARGS]...
+
+  Wuff client Search for dogs, show stats and create new dogs based on the
+  open data of registered dogs in the city of Zurich.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  create  Create a new random dog with data from the latest dataset.
+  find    Find a dog by a given name
+  stats   Shows statistics for a specific year (default: latest available...
+```
+
+Please consider only evaluating the following two additional topics:
 * Click instead of argparse
-* Type annotations
-* black and flake8
-* rich for beautiful output
+* Using rich for beautiful output
