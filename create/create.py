@@ -15,12 +15,12 @@ sex = ['m', 'f']
 @click.command()
 @click.option('-o', '--output-dir', default='', nargs=1, type=click.Path(exists=False, file_okay=False))
 def create(output_dir):
-    """ Creates a new random dog with data from the set """
+    """ Create a new random dog with data from the latest dataset """
 
     console = Console()
 
     with console.status(":dog2: [bold green]Creating a new dog for you...", spinner=STATUS_SPINNER) as status:
-        dogs_list = get_dogs_list()
+        dogs_list, _ = get_dogs_list()
 
         dog_names = set()
         dog_birthyears = set()
@@ -43,7 +43,7 @@ def create(output_dir):
 
         table.add_row("Name", new_dog_name)
         table.add_row("Birth Year", new_birth_year)
-        table.add_row("Sex", new_sex)
+        table.add_row("Sex", f"{':female_sign:' if new_sex == 'w' else ':male_sign:'} {new_sex}")
         table.add_row("Take a look at your new dog here!", output_file)
 
         console.print(table)

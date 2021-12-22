@@ -1,19 +1,34 @@
 import requests
 import csv
 from datetime import date
+import collections
+from rich import print
 
 WUFF_API_URL = "https://ckan.opendata.swiss/api/3/action/package_show?id=hundenamen-aus-dem-hundebestand-der-stadt-zurich2"
 
-# TODO: Change to latest year
-def get_csv_url(year):
+def get_csv_dict():
+    resource_dict = dict()
     wuff_api_response = requests.get(WUFF_API_URL)
-    return wuff_api_response.json()["result"]["resources"][0]['url']
+    
+    for resource in wuff_api_response.json()["result"]["resources"]:
+        res_year = int(resource['name']['de'][:4])
+        resource_dict[res_year] = resource['url']
+
+    return resource_dict
 
 
 def get_dogs_list(year=date.today().year):
     dogs_list = list()
 
-    csv_url = get_csv_url(year)
+    csv_dict = get_csv_dict()
+
+    latest_year = max(csv_dict.keys())
+    csv_url = csv_dict.get(year)
+
+    if csv_url is None:
+        csv_url = csv_dict.get(latest_year)
+        year = latest_year
+    
     csv_response = requests.get(csv_url)
 
     # ensure that the encoding is UTF-8
@@ -24,4 +39,4 @@ def get_dogs_list(year=date.today().year):
     for line in reader:
         dogs_list.append(line)
     
-    return dogs_list
+    return dogs_list, year

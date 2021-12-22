@@ -6,7 +6,10 @@ from stats.stats import stats
 
 @click.group()
 def wuff_cli():
-    """Wuff client"""
+    """Wuff client
+
+       Search for dogs, show stats and create new dogs based on the open data of registered dogs in the city of Zurich. 
+    """
 
 if __name__ == "__main__":
     wuff_cli.add_command(find)

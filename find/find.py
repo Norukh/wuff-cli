@@ -11,11 +11,11 @@ from rich import box
 @click.command()
 @click.argument('name')
 def find(name):
-    """ Finds a dog by its name """
+    """ Find a dog by a given name """
     console = Console()
 
     with console.status(f":dog2: [bold green]Finding dogs named '{name}'...", spinner=STATUS_SPINNER) as status:
-        dogs_list = get_dogs_list(2021)
+        dogs_list, _ = get_dogs_list()
         
         table = Table(title_style="bold dark_goldenrod", show_header=True, header_style="bold magenta", box=box.ROUNDED)
         table.add_column("Name", no_wrap=True)
