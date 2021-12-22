@@ -16,6 +16,6 @@ Commands:
   stats   Shows statistics for a specific year (default: latest available...
 ```
 
-Please consider only evaluating the following two additional topics:
+Please consider only evaluating the following **two** additional topics:
 * Click instead of argparse
 * Using rich for beautiful output
